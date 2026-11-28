@@ -1,0 +1,4 @@
+# Beta 5.0.1 — Sync Fix
+Requer Beta 5.0 e migrações anteriores. Exporte backup da carteira e do banco antes de aplicar. Execute o SQL fornecido separadamente, integralmente. Se houver erro, não publique o ZIP até revisar. Envie os arquivos app/ para v9-online; não altere main.
+A carteira dispara reconciliação transacional de vínculos não iniciados incompatíveis. Os registros removidos são arquivados em field_release_log; jornadas vazias não iniciadas ficam ocultas, sem apagar a jornada. A confirmação explícita continua necessária para enviar novos chamados ou nova ordem. A migração falha se houver duplicidade ativa remanescente. Conflitos de concorrência podem exigir nova tentativa.
+Testar: 99990, retirar pelo X, reagendar pelo Planner, cancelar, enviar nova data, proteger atendimento iniciado, verificar relatório/fotos, duas sessões simultâneas, preferências ON/OFF. SQL e build completo não executados neste ambiente.
