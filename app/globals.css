@@ -125,3 +125,15 @@ main.field-mobile{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}.
 
 /* Beta 5.1: controles de notificação por dispositivo */
 .rs-push-settings{border-top:1px solid #e2e8f0;margin-top:14px;padding-top:14px;display:flex;flex-direction:column;gap:8px}.rs-push-heading{display:flex;align-items:center;gap:8px;color:#334155}.rs-push-heading svg{color:#4f46e5}.rs-push-settings small{color:#64748b;font-size:12px;line-height:1.45}.rs-push-settings p{margin:0;font-size:12px;line-height:1.45;color:#475569}.rs-push-settings .btn{align-self:flex-start;display:flex;align-items:center;gap:6px}.rs-push-settings .rs-notify-pref{margin:2px 0}.rs-push-settings .rs-notify-pref input:disabled+.rs-toggle-track{opacity:.55}
+
+/* Beta 5.1.1: switches independent of native input and generic mobile styles. */
+.rs-notify-panel .rs-notify-pref{display:grid!important;grid-template-columns:minmax(0,1fr) 48px 30px;align-items:center;gap:8px!important;min-height:48px;}
+.rs-notify-panel .rs-notify-pref .rs-switch-control{appearance:none!important;display:block!important;position:relative!important;box-sizing:border-box!important;width:48px!important;min-width:48px!important;max-width:48px!important;height:28px!important;min-height:28px!important;padding:0!important;border:1px solid #94a3b8!important;border-radius:99px!important;background:#cbd5e1!important;box-shadow:none!important;cursor:pointer;transition:background .18s;}
+.rs-notify-panel .rs-notify-pref .rs-switch-control[aria-checked="true"]{background:#4f46e5!important;border-color:#4f46e5!important;}
+.rs-notify-panel .rs-notify-pref .rs-switch-control .rs-switch-knob{display:block!important;position:absolute!important;top:3px!important;left:3px!important;width:20px!important;height:20px!important;background:white!important;border-radius:50%!important;box-shadow:0 1px 3px #0003!important;transition:transform .18s;pointer-events:none;}
+.rs-notify-panel .rs-notify-pref .rs-switch-control[aria-checked="true"] .rs-switch-knob{transform:translateX(20px);}
+.rs-notify-panel .rs-notify-pref .rs-switch-control:focus-visible{outline:2px solid #4338ca!important;outline-offset:3px;}
+.rs-notify-panel .rs-notify-pref .rs-switch-control:disabled{opacity:.6;cursor:wait;}
+.rs-notify-panel .rs-switch-state{font-size:10px!important;font-weight:700;color:#475569;white-space:nowrap;}
+.rs-notify-panel .rs-push-help{background:#f1f5f9;padding:10px;border-radius:8px;font-size:12px;line-height:1.5;}
+.rs-notify-panel .rs-push-help p{margin:4px 0;}

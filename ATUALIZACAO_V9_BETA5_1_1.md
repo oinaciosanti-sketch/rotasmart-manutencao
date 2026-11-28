@@ -1,0 +1,1 @@
+Beta 5.1.1 — correção incremental sobre 5.1. Não requer SQL. Envie somente a pasta app, mantendo os caminhos. Interruptores com estado explícito, diagnóstico de permissão e nova tentativa. Instalação PWA opcional. Teste real e build completo pendentes.
