@@ -1,0 +1,6 @@
+import {getSupabaseBrowserClient} from './supabase/client';
+export const vapidPublicKey=process.env.NEXT_PUBLIC_RS_VAPID_PUBLIC_KEY||'';
+export function pushSupported(){return typeof window!=='undefined'&&window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+export function pushKey(s:string):Uint8Array {return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));}
+export async function registration(){await navigator.serviceWorker.register('/rs-push-sw.js',{scope:'/'});return Promise.race([navigator.serviceWorker.ready,new Promise<never>((_,reject)=>setTimeout(()=>reject(new Error('O navegador ainda está preparando as notificações. Tente novamente.')),12000))]);}
+export async function unregisterPush(){if(!pushSupported())return;const reg=await navigator.serviceWorker.getRegistration('/');const sub=await reg?.pushManager.getSubscription();if(!sub)return;const c=getSupabaseBrowserClient();let error:unknown;try{if(c){const r=await c.rpc('rs_push_unregister',{p_endpoint:sub.endpoint});if(r.error)error=r.error;}}catch(e){error=e;}try{await sub.unsubscribe();}catch(e){error=error||e;}if(error)throw error;}

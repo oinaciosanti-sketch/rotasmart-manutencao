@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, useRef } from "react";
+import {unregisterPush} from "../lib/pushClient";
 import type { User } from "@supabase/supabase-js";
 import { AlertTriangle, Check, KeyRound, Loader2, LogIn, Route, UserPlus } from "lucide-react";
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "../lib/supabase/client";
@@ -74,7 +75,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = async () => {
     const client = getSupabaseBrowserClient();
-    if (client) await client.auth.signOut();
+    if (client) {
+      // Desvincula o navegador desta conta antes de encerrar a sessão.
+      await Promise.race([unregisterPush().catch(()=>{}),new Promise<void>(resolve=>setTimeout(resolve,4000))]);
+      await client.auth.signOut();
+    }
     generation.current++;
     setUser(null);
     setProfile(null);

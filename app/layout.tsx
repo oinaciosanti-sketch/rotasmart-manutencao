@@ -8,6 +8,8 @@ import { AuthProvider } from "./components/AuthProvider";
 
 export const metadata: Metadata = {
   title: "RotaSmart Manutenção",
+  manifest: "/rs-manifest.webmanifest",
+  icons: {icon: "/rs-icon-192.png", apple: "/rs-icon-192.png"},
   description: "Planejamento inteligente de rotas de manutenção"
 };
 
