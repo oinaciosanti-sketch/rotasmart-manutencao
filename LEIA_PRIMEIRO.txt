@@ -1,10 +1,7 @@
-ROTASMART V9.0 BETA 5.1.5 — PLANNER FLEX
-Base: Beta 5.1.4. Atualização somente de interface.
-1. Na branch v9-online, substitua os arquivos da pasta app contidos neste ZIP (não exclua os demais).
-2. Commit: V9.0 Beta 5.1.5 - Planner Flex
-3. Após o deploy, Ctrl+F5. Planner semanal > Exibir fim de semana.
-4. Na semana 23–29/11, procure os chamados 88880 e 88881. Clique no card para editar.
-5. Se já enviados, use Abrir rota original e retire apenas atendimentos não iniciados conforme as regras atuais. Aguarde sincronização, edite a data em Chamados e confirme a nova rota.
-Não execute SQL nem altere Edge Function, Cron, Vault ou VAPID.
-A preferência do fim de semana é local ao navegador. O CSV abrange os sete dias da semana mesmo com colunas ocultas. A edição de data preserva o bloqueio de atendimentos enviados, iniciados ou concluídos na execução. Jornadas encerradas continuam sujeitas às regras da 5.1.4.
-Validação: transpilação TSX e testes de cálculo da semana (domingo, virada de mês e ano). Build completo e operação no Supabase não testados neste ambiente.
+RotaSmart Beta 5.1.6 — Smart Reschedule
+1. Execute 01_Banco_Beta5.1.6.sql do ZIP Configuracao.
+2. Publique a pasta app deste ZIP na branch v9-online.
+3. Atualize a Edge Function existente com 02_Funcao_rotasmart-push.txt.
+4. Ctrl+F5. Abra um chamado enviado e ainda nao iniciado; escolha Nova data e Reagendar e avisar tecnico.
+A carteira recarrega apos a operacao. Confira as duas rotas e a notificacao.
+Nao altere Vault, Cron ou VAPID.
