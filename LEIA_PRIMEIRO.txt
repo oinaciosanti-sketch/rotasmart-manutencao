@@ -1,15 +1,9 @@
-ROTASMART V9.0 BETA 5.1.2 — NOTIFY EXPRESS
-Base: Beta 5.1.1 com Web Push funcionando. Preserve as chaves, URL corrigida, Vault, JWT e Cron.
-
-ORDEM DE INSTALAÇÃO
-1. Supabase > SQL Editor > nova consulta: execute 01_Banco_Beta5.1.2.sql inteiro. A migração é transacional e não apaga chamados, rotas ou assinaturas. Ela cria um snapshot de rotas, registra cidade nos novos avisos, acrescenta RPC de envio e tenta disparo assíncrono por evento.
-2. GitHub > branch v9-online: envie as pastas app e public do ZIP de atualização, substituindo somente arquivos correspondentes. Aguarde deploy bem-sucedido na Vercel. Abra o RotaSmart nos dispositivos para que o service worker se atualize; feche e abra de novo. Não é necessário desinstalar ou assinar novamente.
-3. Supabase > Edge Functions > rotasmart-push > Code: substitua o código pelo conteúdo integral de 02_Funcao_rotasmart-push.txt e faça Deploy. Preserve a opção JWT desativada e os secrets existentes; o código continua exigindo x-rs-push-secret. Não recrie a função. Esta etapa habilita os novos textos enviados ao navegador.
-4. Teste no iPhone e no PC, com Web Push habilitado. Use chamados fictícios e uma jornada aberta para testar início e conclusão. O clique tenta abrir o chamado ou a rota; se não disponível, abre a central.
-
-NOTAS
-- Disparo por pg_net após commit. Cron atual continua como contingência; latência não garantida.
-- Fila e id de notificação preservados. O mesmo aviso usa a mesma tag; duas alterações reais podem gerar dois avisos. Alterações mistas recebem mensagem genérica com data. Chamado urgente não ganha mensagem especial nesta versão (não há evento de urgência próprio no banco atual).
-- Analista recebe número, título, cidade e técnico quando disponíveis. Título pode conter informação corporativa; restrinja prévias no sistema operacional em PCs compartilhados. Técnico recebe apenas mensagem de rota/data, sem identificadores de chamados. A cidade vem da carteira no momento do evento; avisos antigos ou sem dados podem omiti-la. Não envia relatório, endereço ou foto.
-- Validação local de sintaxe e testes simulados; migração SQL não executada no Supabase, build completo e entrega real ainda precisam ser homologados.
-- Se a função nova falhar, restaure o código 5.1 original (RPC antigo preservado). Para voltar ao envio periódico, restaure rs_push_enqueue original da SQL 5.1. Não execute novamente scripts de Vault/cron nem gere novas chaves.
+RotaSmart V9.0 Beta 5.1.3 — Analyst Fix
+Base: Beta 5.1.2 já instalada.
+1. Supabase SQL Editor: executar 01_Banco_Beta5.1.3.sql.
+2. GitHub branch v9-online: substituir somente arquivos app/ deste ZIP mantendo caminhos; aguardar deploy Vercel.
+3. Supabase Edge Functions > rotasmart-push > Code: substituir index.ts pelo conteúdo 02_Funcao_rotasmart-push.txt e publicar. Não alterar JWT, Vault, Cron ou VAPID.
+4. Admin: abrir sininho em Meu Mobile ou desktop, engrenagem, ativar, Teste local (navegador), Enviar teste e Verificar envio.
+5. Testar eventos de atendimento e jornada em ambiente de homologação.
+Perfil analista ativo: recebe os mesmos eventos operacionais do admin na central restrita, sem acesso novo à carteira. Habilitar contas futuras somente se autorizadas a receber todos esses eventos.
+Teste local não é Web Push; HTTP 2xx não comprova exibição no aparelho. Causa da falha PC ainda não confirmada.
