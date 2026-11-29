@@ -100,7 +100,7 @@ function AppShell() {
   </div>;
   return <div className={`app role-${role}${cloudBusy?" cloud-busy":""}`} aria-busy={cloudBusy}>
     <aside className={`sidebar ${navOpen?"rs-nav-open":""}`}>
-      <div className="brand"><div className="brandmark"><Route size={22}/></div><div><b>RotaSmart</b><span>VERSION 9.0 BETA 5.1.3</span></div></div>
+      <div className="brand"><div className="brandmark"><Route size={22}/></div><div><b>RotaSmart</b><span>VERSION 9.0 BETA 5.1.4</span></div></div>
       <nav className="rs-grouped-nav">{["Operação","Inteligência","Administração"].map(group=><div className="rs-nav-group" key={group}><div className="rs-nav-heading">{group}</div>{visibleMenu.filter(item=>item.group===group).map(({label,icon:Icon,title,aliases})=><button key={label} title={title||label} aria-current={page===label||aliases?.includes(page)?"page":undefined} className={page===label||aliases?.includes(page)?"active":""} onClick={()=>{setPage(label);setNavOpen(false)}}><Icon size={18}/><span>{title||label}</span>{label==="Chamados"&&<em>{appTickets.length}</em>}</button>)}</div>)}</nav>
       <div className="side-bottom">
         <div className="profile"><div className="avatar">{userInitials}</div><div><b>{userName}</b><span>{configured?`${profile?.role||"visualizador"}${profile?.analystName?` · Analista: ${profile.analystName}`:""}`:"Modo local"}</span></div>{configured?<button className="profile-logout" onClick={async ()=>{if(await confirmRotaSmart("Sair? Confira o salvamento ou exporte alterações pendentes antes de sair."))void signOut()}} title="Sair"><LogOut size={17}/></button>:<MoreHorizontal size={18}/>}</div>
@@ -110,7 +110,7 @@ function AppShell() {
     <main>
       <header><button className="mobile-menu rs-menu-button" aria-label="Abrir menu" aria-expanded={navOpen} onClick={()=>setNavOpen(v=>!v)}><Menu/></button><div className="global-search"><Search size={18}/><input value={search} onChange={e=>openGlobalSearch(e.target.value)} placeholder="Buscar chamado, filial ou técnico..."/><kbd>⌘ K</kbd></div><div className="header-actions"><button onClick={toggleMode} title="Modo mobile"><Smartphone size={19}/></button><span className={`data-mode-pill ${dataMode}`}>{dataMode==="cloud"?"Nuvem":"Local"}</span><button><CircleHelp size={19}/></button><NotifyCenter onOpen={n=>{if(n.ticket){setSearch(n.ticket);setNoticeTicket({number:n.ticket,key:Date.now()});setPage("Chamados")}else setPage("Execução em campo")}}/><div className="avatar small">{userInitials}</div></div></header>
       <section className={`content page-${page.toLowerCase().replace(/[^a-z0-9]/g,"")}`}>
-        <div className={`data-mode-banner ${dataMode}`}><b>{dataMode==="cloud"?"Beta 5.1.3 — Carteira compartilhada":"Modo local"}</b><span>{dataMode==="cloud"?"Salvamento automático da carteira. Estoque móvel compartilhado.":"Dados locais neste navegador."}</span></div>
+        <div className={`data-mode-banner ${dataMode}`}><b>{dataMode==="cloud"?"Beta 5.1.4 — Carteira compartilhada":"Modo local"}</b><span>{dataMode==="cloud"?"Salvamento automático da carteira. Estoque móvel compartilhado.":"Dados locais neste navegador."}</span></div>
         {fieldEvents.error&&<div className="routing-warning" role="alert">Execução em campo: consulta falhou; informações podem estar desatualizadas. {fieldEvents.error}</div>}{lastImport&&<div style={{fontSize:12,color:"#475569",margin:"8px 0"}}>Última importação Movidesk registrada: {new Date(lastImport).toLocaleString("pt-BR")} · atualização por arquivo, não em tempo real</div>}
         {persistenceError&&<div className="persistence-banner"><AlertTriangle size={18}/><div><b>Atenção à persistência local</b><span>{persistenceError}</span></div></div>}
         {page==="Dashboard"&&<Dashboard go={setPage}/>}
@@ -454,6 +454,7 @@ function Technicians({flash}:{flash:(s:string)=>void}){
  const [editing,setEditing]=useState<Technician|null>(null);
  const [isNew,setIsNew]=useState(false);
  const openNew=()=>{setEditing({...emptyTechnician});setIsNew(true)};
+ const openTest=()=>{if(items.some(t=>normalizeText(t.name)===normalizeText('RotaSmart - Técnico Teste'))){flash('O técnico de teste já existe na equipe.');return;}setEditing({...emptyTechnician,name:'RotaSmart - Técnico Teste',initials:'TT',color:'#64748b',notes:'HOMOLOGAÇÃO: somente chamados fictícios, sem materiais ou dados reais.'});setIsNew(true)};
  const openEdit=(tech:Technician)=>{setEditing({...tech});setIsNew(false)};
  const save=()=>{
   if(!editing||!editing.name.trim())return;
@@ -461,7 +462,7 @@ function Technicians({flash}:{flash:(s:string)=>void}){
   const clean={...editing,initials:editing.initials.trim().toUpperCase()||editing.name.slice(0,2).toUpperCase()};updateTechnician(clean,isNew);flash(isNew?"Novo técnico cadastrado com sucesso":"Alterações salvas com sucesso");
   setEditing(null);
  };
- return <><PageHead title="Técnicos" sub="Configure a equipe, jornadas e pontos de saída."><button className="btn primary" onClick={openNew}><Plus size={17}/>Novo técnico</button></PageHead>
+ return <><PageHead title="Técnicos" sub="Configure a equipe, jornadas e pontos de saída."><button className="btn primary" onClick={openNew}><Plus size={17}/>Novo técnico</button><button className="btn secondary" onClick={openTest}>Novo técnico de teste</button></PageHead><p className="field-muted">Técnico de teste: utilize apenas dados fictícios. Esta carteira não possui isolamento de indicadores.</p>
  <div className="tech-cards">{items.map(t=><div className="panel tech-detail" key={t.id}><div className="tech-card-head"><div className="big-avatar" style={{background:t.color}}>{t.initials}</div><div><h3>{t.name}</h3><span className={`active-pill ${t.active?"":"off"}`}><i/>{t.active?"Ativo":"Inativo"}</span></div><button aria-label={`Editar ${t.name}`} onClick={()=>openEdit(t)}><MoreHorizontal/></button></div><div className="tech-data"><p><MapPin/><span>Cidade base<b>{t.city||"Não informada"}</b></span></p><p><Route/><span>Ponto de saída padrão<b>{t.address||"Não informado"}</b></span></p><p><Clock3/><span>Jornada padrão<b>{t.startTime} — {t.endTime}</b></span></p></div><div className="map-color"><span>Cor no mapa</span><i style={{background:t.color}}/><code>{t.color}</code></div><button className="edit-tech" onClick={()=>openEdit(t)}>Editar técnico</button></div>)}</div>
  {editing&&<TechnicianModal technician={editing} isNew={isNew} onChange={setEditing} onCancel={()=>setEditing(null)} onSave={save}/>}</>;
 }

@@ -1,9 +1,2 @@
-RotaSmart V9.0 Beta 5.1.3 — Analyst Fix
-Base: Beta 5.1.2 já instalada.
-1. Supabase SQL Editor: executar 01_Banco_Beta5.1.3.sql.
-2. GitHub branch v9-online: substituir somente arquivos app/ deste ZIP mantendo caminhos; aguardar deploy Vercel.
-3. Supabase Edge Functions > rotasmart-push > Code: substituir index.ts pelo conteúdo 02_Funcao_rotasmart-push.txt e publicar. Não alterar JWT, Vault, Cron ou VAPID.
-4. Admin: abrir sininho em Meu Mobile ou desktop, engrenagem, ativar, Teste local (navegador), Enviar teste e Verificar envio.
-5. Testar eventos de atendimento e jornada em ambiente de homologação.
-Perfil analista ativo: recebe os mesmos eventos operacionais do admin na central restrita, sem acesso novo à carteira. Habilitar contas futuras somente se autorizadas a receber todos esses eventos.
-Teste local não é Web Push; HTTP 2xx não comprova exibição no aparelho. Causa da falha PC ainda não confirmada.
+RotaSmart V9.0 Beta 5.1.4 — Jornada Flex
+Atualização incremental sobre Beta 5.1.3. Publique somente a pasta app na branch v9-online, preservando os outros arquivos do repositório. Execute primeiro o SQL 01 do ZIP Configuracao, depois publique a Edge Function 02. O arquivo opcional 03 é exclusivamente para vincular uma NOVA conta de teste após cadastro manual e criação em Authentication. Não recrie chaves, Vault, Cron, serviço ou Vercel.
