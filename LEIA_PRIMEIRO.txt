@@ -1,2 +1,10 @@
-RotaSmart V9.0 Beta 5.1.4 — Jornada Flex
-Atualização incremental sobre Beta 5.1.3. Publique somente a pasta app na branch v9-online, preservando os outros arquivos do repositório. Execute primeiro o SQL 01 do ZIP Configuracao, depois publique a Edge Function 02. O arquivo opcional 03 é exclusivamente para vincular uma NOVA conta de teste após cadastro manual e criação em Authentication. Não recrie chaves, Vault, Cron, serviço ou Vercel.
+ROTASMART V9.0 BETA 5.1.5 — PLANNER FLEX
+Base: Beta 5.1.4. Atualização somente de interface.
+1. Na branch v9-online, substitua os arquivos da pasta app contidos neste ZIP (não exclua os demais).
+2. Commit: V9.0 Beta 5.1.5 - Planner Flex
+3. Após o deploy, Ctrl+F5. Planner semanal > Exibir fim de semana.
+4. Na semana 23–29/11, procure os chamados 88880 e 88881. Clique no card para editar.
+5. Se já enviados, use Abrir rota original e retire apenas atendimentos não iniciados conforme as regras atuais. Aguarde sincronização, edite a data em Chamados e confirme a nova rota.
+Não execute SQL nem altere Edge Function, Cron, Vault ou VAPID.
+A preferência do fim de semana é local ao navegador. O CSV abrange os sete dias da semana mesmo com colunas ocultas. A edição de data preserva o bloqueio de atendimentos enviados, iniciados ou concluídos na execução. Jornadas encerradas continuam sujeitas às regras da 5.1.4.
+Validação: transpilação TSX e testes de cálculo da semana (domingo, virada de mês e ano). Build completo e operação no Supabase não testados neste ambiente.
