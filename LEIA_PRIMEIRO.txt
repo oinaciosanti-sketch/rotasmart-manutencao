@@ -1,7 +1,10 @@
-RotaSmart Beta 5.1.6 — Smart Reschedule
-1. Execute 01_Banco_Beta5.1.6.sql do ZIP Configuracao.
-2. Publique a pasta app deste ZIP na branch v9-online.
-3. Atualize a Edge Function existente com 02_Funcao_rotasmart-push.txt.
-4. Ctrl+F5. Abra um chamado enviado e ainda nao iniciado; escolha Nova data e Reagendar e avisar tecnico.
-A carteira recarrega apos a operacao. Confira as duas rotas e a notificacao.
-Nao altere Vault, Cron ou VAPID.
+RotaSmart V9.0 Beta 5.1.7 — Simplify
+Pré-requisito: Beta 5.1.6 instalada (incluindo SQL e Edge Function).
+1. Publique a pasta app deste ZIP na branch v9-online, substituindo apenas os quatro arquivos fornecidos.
+2. Commit: V9.0 Beta 5.1.7 - Simplify
+3. Confirme deploy da Vercel e Ctrl+F5; no celular feche e reabra o PWA.
+Não há SQL novo nem alteração de Edge Function, Vault, Cron ou VAPID.
+Teste: chamado não iniciado enviado: altere Data planejada e use Salvar chamado (ou Salvar alterações no Planner). A RPC rs_reschedule_v516 realiza a transferência e notifica o técnico. Alterações de outros campos devem ser salvas separadamente; jornadas encerradas, datas passadas e atendimentos iniciados/concluídos continuam protegidos. A carteira recarrega após o sucesso.
+Teste: crie chamado sem data/técnico; em Montar rota selecione técnico/data e adicione o chamado. A inclusão salva o rascunho com os dados escolhidos; confirme a rota para enviá-lo ao técnico. Chamados já vinculados a execução não entram no grupo de disponíveis. Filtros administrativos continuam ativos.
+Teste: Meu Mobile > ícone Sair > confirme.
+Validação local: transpileModule TypeScript (sintaxe), integridade ZIP. Build Vercel e testes reais de banco não executados neste ambiente.
