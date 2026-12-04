@@ -1,10 +1,10 @@
-RotaSmart V9.0 Beta 5.1.7 — Simplify
-Pré-requisito: Beta 5.1.6 instalada (incluindo SQL e Edge Function).
-1. Publique a pasta app deste ZIP na branch v9-online, substituindo apenas os quatro arquivos fornecidos.
-2. Commit: V9.0 Beta 5.1.7 - Simplify
-3. Confirme deploy da Vercel e Ctrl+F5; no celular feche e reabra o PWA.
-Não há SQL novo nem alteração de Edge Function, Vault, Cron ou VAPID.
-Teste: chamado não iniciado enviado: altere Data planejada e use Salvar chamado (ou Salvar alterações no Planner). A RPC rs_reschedule_v516 realiza a transferência e notifica o técnico. Alterações de outros campos devem ser salvas separadamente; jornadas encerradas, datas passadas e atendimentos iniciados/concluídos continuam protegidos. A carteira recarrega após o sucesso.
-Teste: crie chamado sem data/técnico; em Montar rota selecione técnico/data e adicione o chamado. A inclusão salva o rascunho com os dados escolhidos; confirme a rota para enviá-lo ao técnico. Chamados já vinculados a execução não entram no grupo de disponíveis. Filtros administrativos continuam ativos.
-Teste: Meu Mobile > ícone Sair > confirme.
-Validação local: transpileModule TypeScript (sintaxe), integridade ZIP. Build Vercel e testes reais de banco não executados neste ambiente.
+RotaSmart V9.0 Beta 5.1.8 — Smart Drag
+Pré-requisito: Beta 5.1.7 instalada e Beta 5.1.6 (SQL e Edge Function) aplicada.
+1. Extraia o ZIP e publique os cinco arquivos da pasta app na branch v9-online, mantendo os caminhos. SmartDrag.tsx é um arquivo novo.
+2. Commit: V9.0 Beta 5.1.8 - Smart Drag
+3. Confirme o deploy Vercel, Ctrl+F5; no celular, feche e reabra o PWA.
+Não há SQL novo, dependências novas ou atualização da Edge Function, Vault, Cron ou VAPID.
+Montar rota: segure os seis pontos de um chamado não iniciado e arraste. Um espaço roxo tracejado mostra o destino; os demais cards se movem. O rascunho só é salvo ao soltar em posição válida. Use Confirmar/atualizar rota para enviar ao técnico, como antes. Setas continuam disponíveis. Jornadas encerradas e atendimentos protegidos continuam bloqueados. Escape, perda de foco e soltura fora da lista cancelam a prévia.
+Kanban: use os seis pontos no canto inferior do card. O arraste na mesma coluna ativa Ordem manual / número; essa preferência e a ordenação são locais à sessão/aba do navegador, não compartilhadas com o servidor. Os modos de ordenação anteriores permanecem. Transferências entre colunas exigem confirmação e só são habilitadas para chamados manuais, sem vínculo de rota/execução, entre Novo, Programado, Aguardando compra e Aguardando entrega. Não se alteram status oficiais importados do Movidesk por arraste. Não há mudança de status de execução ou encerramento por arraste.
+Homologar: mover primeiro para último e voltar; soltar fora; arrastar no Kanban; testar toque; confirmar sincronização do rascunho e preservar status oficial; verificar rolagem perto das extremidades.
+Validação local: sintaxe TypeScript (transpileModule), testes isolados do controlador em Chromium com simulador de estado (mouse: abertura de espaço sem gravação, soltura válida, transferência entre grupos, soltura fora, Escape; toque emulado: arraste e soltura), integridade ZIP. O aplicativo Next.js completo, a conexão Supabase, o Safari/iPhone real e o build Vercel não foram executados neste ambiente.
