@@ -1,10 +1,9 @@
-RotaSmart V9.0 Beta 5.1.8 — Smart Drag
-Pré-requisito: Beta 5.1.7 instalada e Beta 5.1.6 (SQL e Edge Function) aplicada.
-1. Extraia o ZIP e publique os cinco arquivos da pasta app na branch v9-online, mantendo os caminhos. SmartDrag.tsx é um arquivo novo.
-2. Commit: V9.0 Beta 5.1.8 - Smart Drag
-3. Confirme o deploy Vercel, Ctrl+F5; no celular, feche e reabra o PWA.
-Não há SQL novo, dependências novas ou atualização da Edge Function, Vault, Cron ou VAPID.
-Montar rota: segure os seis pontos de um chamado não iniciado e arraste. Um espaço roxo tracejado mostra o destino; os demais cards se movem. O rascunho só é salvo ao soltar em posição válida. Use Confirmar/atualizar rota para enviar ao técnico, como antes. Setas continuam disponíveis. Jornadas encerradas e atendimentos protegidos continuam bloqueados. Escape, perda de foco e soltura fora da lista cancelam a prévia.
-Kanban: use os seis pontos no canto inferior do card. O arraste na mesma coluna ativa Ordem manual / número; essa preferência e a ordenação são locais à sessão/aba do navegador, não compartilhadas com o servidor. Os modos de ordenação anteriores permanecem. Transferências entre colunas exigem confirmação e só são habilitadas para chamados manuais, sem vínculo de rota/execução, entre Novo, Programado, Aguardando compra e Aguardando entrega. Não se alteram status oficiais importados do Movidesk por arraste. Não há mudança de status de execução ou encerramento por arraste.
-Homologar: mover primeiro para último e voltar; soltar fora; arrastar no Kanban; testar toque; confirmar sincronização do rascunho e preservar status oficial; verificar rolagem perto das extremidades.
-Validação local: sintaxe TypeScript (transpileModule), testes isolados do controlador em Chromium com simulador de estado (mouse: abertura de espaço sem gravação, soltura válida, transferência entre grupos, soltura fora, Escape; toque emulado: arraste e soltura), integridade ZIP. O aplicativo Next.js completo, a conexão Supabase, o Safari/iPhone real e o build Vercel não foram executados neste ambiente.
+RotaSmart V9.0 Beta 5.1.9 — Smart Navigation
+Pré-requisito: Beta 5.1.8 instalada (e migrations anteriores aplicadas).
+1. Extraia o ZIP e envie os cinco arquivos da pasta app para a branch v9-online, mantendo os caminhos.
+2. Commit: V9.0 Beta 5.1.9 - Smart Navigation
+3. Confirme o deploy Vercel e atualize com Ctrl+F5. No celular, feche e reabra o aplicativo.
+Não há SQL, dependências novas ou alteração da Edge Function, Vault, Cron ou VAPID.
+Correção: a atualização da carteira após reagendamento passa a hidratar os dados sem remontar o painel; o salvamento normal conserva o estado local e o controle de concorrência. A recarga explícita da carteira em caso de conflito continua remontando os dados, para descartar edições antigas com segurança. A aba, busca global, seleção de rota e filtros principais de Chamados, Planner e Montar rota ficam guardados por conta e sessão do navegador. Ao retornar à rota, confira a data selecionada (pode ser a última utilizada). A posição de rolagem não é restaurada em recargas completas; o comportamento normal sem remontagem mantém a tela, salvo mudanças de layout. O Smart Drag permanece inalterado.
+Homologar: editar chamado; reagendar chamado enviado; aguardar sincronização; reordenar rota; confirmar envio; testar filtros, Planner e estoque; Ctrl+F5; conferir que dados salvos persistem. Se ocorrer conflito, exportar o rascunho e usar Receber versão online como antes.
+Validação local: sintaxe TypeScript via transpileModule e integridade ZIP. Build Next.js/Vercel, integração Supabase e interface real não executados neste ambiente.
