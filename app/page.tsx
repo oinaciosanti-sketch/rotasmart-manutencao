@@ -64,7 +64,7 @@ const techs: Technician[] = [
 const menu: {label:Page; icon:any; title?:string; group:string; aliases?:Page[]}[] = [
   {label:"Dashboard",icon:LayoutDashboard,group:"Operação"},{label:"Chamados",icon:TicketCheck,group:"Operação"},{label:"Planner semanal",icon:CalendarDays,group:"Operação"},{label:"Montar rota",icon:Route,group:"Operação"},{label:"Execução em campo",icon:Map,group:"Operação",title:"Central de operações",aliases:["Mapa de rotas"]},
   {label:"Mapa Estratégico das Filiais",icon:MapPin,group:"Inteligência",title:"Inteligência territorial"},{label:"Estoque móvel",icon:Wrench,group:"Inteligência"},
-  {label:"Postos",icon:Building2,group:"Administração",title:"Filiais e postos",aliases:["Filiais"]},{label:"Técnicos",icon:Users,group:"Administração",title:"Equipe",aliases:["Analistas","Usuários"]},{label:"Importar chamados",icon:UploadCloud,group:"Administração",title:"Importar Movidesk"},{label:"Configurações",icon:Settings,group:"Administração"}
+  {label:"Postos",icon:Building2,group:"Administração",title:"Unidades",aliases:["Filiais"]},{label:"Técnicos",icon:Users,group:"Administração",title:"Equipe",aliases:["Analistas","Usuários"]},{label:"Importar chamados",icon:UploadCloud,group:"Administração",title:"Importar Movidesk"},{label:"Configurações",icon:Settings,group:"Administração"}
 ];
 
 export default function App(){
@@ -109,7 +109,7 @@ function AppShell() {
   </div>;
   return <div className={`app role-${role}${cloudBusy?" cloud-busy":""}`} aria-busy={cloudBusy}>
     <aside className={`sidebar ${navOpen?"rs-nav-open":""}`}>
-      <div className="brand"><div className="brandmark"><Route size={22}/></div><div><b>RotaSmart</b><span>VERSION 9.0 BETA 5.1.9</span></div></div>
+      <div className="brand"><div className="brandmark"><Route size={22}/></div><div><b>RotaSmart</b><span>VERSION 9.0 BETA 5.1.10</span></div></div>
       <nav className="rs-grouped-nav">{["Operação","Inteligência","Administração"].map(group=><div className="rs-nav-group" key={group}><div className="rs-nav-heading">{group}</div>{visibleMenu.filter(item=>item.group===group).map(({label,icon:Icon,title,aliases})=><button key={label} title={title||label} aria-current={page===label||aliases?.includes(page)?"page":undefined} className={page===label||aliases?.includes(page)?"active":""} onClick={()=>{setPage(label);setNavOpen(false)}}><Icon size={18}/><span>{title||label}</span>{label==="Chamados"&&<em>{appTickets.length}</em>}</button>)}</div>)}</nav>
       <div className="side-bottom">
         <div className="profile"><div className="avatar">{userInitials}</div><div><b>{userName}</b><span>{configured?`${profile?.role||"visualizador"}${profile?.analystName?` · Analista: ${profile.analystName}`:""}`:"Modo local"}</span></div>{configured?<button className="profile-logout" onClick={async ()=>{if(await confirmRotaSmart("Sair? Confira o salvamento ou exporte alterações pendentes antes de sair."))void signOut()}} title="Sair"><LogOut size={17}/></button>:<MoreHorizontal size={18}/>}</div>
@@ -119,7 +119,7 @@ function AppShell() {
     <main>
       <header><button className="mobile-menu rs-menu-button" aria-label="Abrir menu" aria-expanded={navOpen} onClick={()=>setNavOpen(v=>!v)}><Menu/></button><div className="global-search"><Search size={18}/><input value={search} onChange={e=>openGlobalSearch(e.target.value)} placeholder="Buscar chamado, filial ou técnico..."/><kbd>⌘ K</kbd></div><div className="header-actions"><button onClick={toggleMode} title="Modo mobile"><Smartphone size={19}/></button><span className={`data-mode-pill ${dataMode}`}>{dataMode==="cloud"?"Nuvem":"Local"}</span><button><CircleHelp size={19}/></button><NotifyCenter onOpen={n=>{if(n.ticket){openGlobalSearch(n.ticket);setNoticeTicket({number:n.ticket,key:Date.now()});setPage("Chamados")}else setPage("Execução em campo")}}/><div className="avatar small">{userInitials}</div></div></header>
       <section className={`content page-${page.toLowerCase().replace(/[^a-z0-9]/g,"")}`}>
-        <div className={`data-mode-banner ${dataMode}`}><b>{dataMode==="cloud"?"Beta 5.1.9 — Carteira compartilhada":"Modo local"}</b><span>{dataMode==="cloud"?"Salvamento automático da carteira. Estoque móvel compartilhado.":"Dados locais neste navegador."}</span></div>
+        <div className={`data-mode-banner ${dataMode}`}><b>{dataMode==="cloud"?"Beta 5.1.10 — Carteira compartilhada":"Modo local"}</b><span>{dataMode==="cloud"?"Salvamento automático da carteira. Estoque móvel compartilhado.":"Dados locais neste navegador."}</span></div>
         {fieldEvents.error&&<div className="routing-warning" role="alert">Execução em campo: consulta falhou; informações podem estar desatualizadas. {fieldEvents.error}</div>}{lastImport&&<div style={{fontSize:12,color:"#475569",margin:"8px 0"}}>Última importação Movidesk registrada: {new Date(lastImport).toLocaleString("pt-BR")} · atualização por arquivo, não em tempo real</div>}
         {persistenceError&&<div className="persistence-banner"><AlertTriangle size={18}/><div><b>Atenção à persistência local</b><span>{persistenceError}</span></div></div>}
         {page==="Dashboard"&&<Dashboard go={setPage}/>}
@@ -130,7 +130,7 @@ function AppShell() {
         
         {page==="Mapa Estratégico das Filiais"&&<RouteErrorBoundary><OperationalMap/></RouteErrorBoundary>}
         {page==="Estoque móvel"&&(dataMode==="cloud"?<CloudVehicleInventory/>:<VehicleInventory/>)}
-        {(page==="Filiais"||page==="Postos")&&<><SectionTabs label="Filiais e postos" active={page} onChange={setPage} options={[{value:"Postos",label:"Chamados por posto"},{value:"Filiais",label:"Cadastro de filiais"}]}/>{page==="Filiais"?<Branches flash={flash}/>:<PostosBoard/>}</>}
+        {(page==="Filiais"||page==="Postos")&&<><SectionTabs label="Gestão de unidades" active={page} onChange={setPage} options={[{value:"Postos",label:"Chamados por posto"},{value:"Filiais",label:"Cadastro de filiais"}]}/>{page==="Filiais"?<Branches flash={flash}/>:<PostosBoard/>}</>}
         {(page==="Analistas"||page==="Técnicos"||page==="Usuários")&&<><SectionTabs label="Equipe" active={page} onChange={setPage} options={[{value:"Técnicos",label:"Técnicos"},{value:"Analistas",label:"Analistas"},...(can(role,"users.manage")?[{value:"Usuários" as Page,label:"Acessos"}]:[])]}/>{page==="Analistas"?<Analysts flash={flash}/>:page==="Técnicos"?<Technicians flash={flash}/>:can(role,"users.manage")?<UsersPage flash={flash}/>:<div className="panel restricted-page"><ShieldCheck/><h2>Acesso restrito</h2></div>}</>}
         {page==="Importar chamados"&&<ImportTickets flash={flash}/>} 
         {page==="Configurações"&&<SettingsPage flash={flash}/>} 
@@ -141,7 +141,7 @@ function AppShell() {
 }
 
 function SectionTabs({label,active,onChange,options}:{label:string;active:Page;onChange:(page:Page)=>void;options:{value:Page;label:string}[]}){
- return <div className="rs-section-tabs" role="group" aria-label={label}><strong>{label}</strong><div>{options.map(option=><button key={option.value} type="button" aria-pressed={active===option.value} className={active===option.value?"selected":""} onClick={()=>onChange(option.value)}>{option.label}</button>)}</div></div>;
+ return <div className="rs-section-tabs" role="group" aria-label={label}><strong style={label==="Gestão de unidades"?{fontSize:11,textTransform:"uppercase",letterSpacing:".06em",color:"#64748b",fontWeight:700,paddingRight:16,marginRight:4,borderRight:"1px solid #dce4ed",whiteSpace:"nowrap"}:undefined}>{label}</strong><div>{options.map(option=><button key={option.value} type="button" aria-pressed={active===option.value} className={active===option.value?"selected":""} onClick={()=>onChange(option.value)}>{option.label}</button>)}</div></div>;
 }
 
 function PageHead({eyebrow,title,sub,children}:{eyebrow?:string,title:string,sub:string,children?:React.ReactNode}){
