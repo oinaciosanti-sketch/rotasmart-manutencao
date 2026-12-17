@@ -1,9 +1,18 @@
-RotaSmart V9.0 Beta 5.1.9 — Smart Navigation
-Pré-requisito: Beta 5.1.8 instalada (e migrations anteriores aplicadas).
-1. Extraia o ZIP e envie os cinco arquivos da pasta app para a branch v9-online, mantendo os caminhos.
-2. Commit: V9.0 Beta 5.1.9 - Smart Navigation
-3. Confirme o deploy Vercel e atualize com Ctrl+F5. No celular, feche e reabra o aplicativo.
-Não há SQL, dependências novas ou alteração da Edge Function, Vault, Cron ou VAPID.
-Correção: a atualização da carteira após reagendamento passa a hidratar os dados sem remontar o painel; o salvamento normal conserva o estado local e o controle de concorrência. A recarga explícita da carteira em caso de conflito continua remontando os dados, para descartar edições antigas com segurança. A aba, busca global, seleção de rota e filtros principais de Chamados, Planner e Montar rota ficam guardados por conta e sessão do navegador. Ao retornar à rota, confira a data selecionada (pode ser a última utilizada). A posição de rolagem não é restaurada em recargas completas; o comportamento normal sem remontagem mantém a tela, salvo mudanças de layout. O Smart Drag permanece inalterado.
-Homologar: editar chamado; reagendar chamado enviado; aguardar sincronização; reordenar rota; confirmar envio; testar filtros, Planner e estoque; Ctrl+F5; conferir que dados salvos persistem. Se ocorrer conflito, exportar o rascunho e usar Receber versão online como antes.
-Validação local: sintaxe TypeScript via transpileModule e integridade ZIP. Build Next.js/Vercel, integração Supabase e interface real não executados neste ambiente.
+ROTASMART V9.0 BETA 5.1.10 — Unidades
+Base: Beta 5.1.9 (versão instalada). Não inclui alterações da Beta 5.2.0.
+
+1. Execute primeiro a sincronização de filiais na carteira compartilhada,
+   usando o SQL separado, após exportar o rascunho e fechar as abas do RotaSmart.
+2. Reabra e confira a aba Cadastro de filiais. Esperado: 78 unidades
+   (76 da planilha e as duas que já existiam), se nenhum outro cadastro existir.
+3. Extraia este ZIP e substitua somente os quatro arquivos da pasta app
+   na branch v9-online do GitHub, mantendo exatamente os caminhos.
+4. Commit: V9.0 Beta 5.1.10 - Unidades
+5. Aguarde o deploy da Vercel e atualize com Ctrl+F5.
+   No celular, feche e reabra o aplicativo.
+
+Alterações visuais: menu Unidades; rótulo Gestão de unidades diferenciado
+dos botões de navegação. Os fluxos de rota e execução não foram alterados.
+A integração SQL é uma carga inicial na carteira atual, não sincronização
+contínua bidirecional. A edição do cadastro segue o fluxo existente.
+Não use o botão de coordenadas antigas V8.8 para não substituir a nova base.
